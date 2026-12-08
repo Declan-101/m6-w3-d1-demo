@@ -6,9 +6,15 @@ function Node({ node, onClick }) {
   const height = 20;
 
   return (
-    <Fragment>
+    <g role={node.data.children ? "button" : undefined}
+      tabIndex={node.data.children ? 0 : undefined}
+      aria-label={node.data.children ? `${node.data.isExpanded ? 'Collapse' : 'Expand'} ${node.data.name}` : undefined}
+      onClick={node.data.children ? onClick : undefined}
+      onKeyDown={event => { if (node.data.children && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onClick(); } }}
+      style={{cursor: node.data.children ? 'pointer' : 'default'}}>
+
       {node.depth === 0 && (
-        <circle r={12} fill="url('#lg')" onClick={onClick} />
+        <circle r={12} fill="url('#lg')" />
       )}
       {node.depth !== 0 && (
         <rect
@@ -22,7 +28,7 @@ function Node({ node, onClick }) {
           strokeDasharray={!node.data.children ? "2,2" : "0"}
           strokeOpacity={!node.data.children ? 0.6 : 1}
           rx={!node.data.children ? 10 : 0}
-          onClick={onClick}
+         
         />
       )}
       <text
@@ -37,7 +43,7 @@ function Node({ node, onClick }) {
       >
         {node.data.name}
       </text>
-    </Fragment>
+    </g>
   );
 }
 

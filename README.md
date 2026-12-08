@@ -25,6 +25,7 @@ Untouched exported sources, including their package manifests and sphere texture
 - Bar chart uses react-move 6.5's named NodeGroup export, matching the tree. Retained add/remove/update and enter/update/leave transitions. Replaced its fixed 2200px SVG height with a data-sized viewBox. Scoped its stylesheet to avoid restyling the whole app.
 - Sphere retains React Vertex, the original 50-sphere textured geometry, moving light, D3 timer and orbit camera. Its canvas measures its panel rather than covering the entire browser window. Added a friendly WebGL error boundary.
 - Tree retains VX hierarchy, animated links/nodes, orientation and link-type selectors. Its mutable demo data is cloned once per mount so branch state does not leak into later route visits.
+- Tree branches also expose labelled keyboard controls (Enter/Space).
 - Original timers are cleaned up on unmount.
 
 ## Present it
