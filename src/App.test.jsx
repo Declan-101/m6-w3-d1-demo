@@ -1,0 +1,10 @@
+import {render,screen,fireEvent,cleanup} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import {vi} from 'vitest';
+import {getAppendedData,getTruncatedData,getUpdatedData} from './demos/bar/helpers';
+vi.mock('./demos/Spheres',()=>({default:()=> <h2>Sphere of spheres</h2>}));
+import App from './App';
+afterEach(cleanup);
+it('navigates between the three assigned demos',()=>{render(<MemoryRouter initialEntries={['/bars']}><App/></MemoryRouter>);expect(screen.getByRole('button',{name:'Add item'})).toBeVisible();fireEvent.click(screen.getByRole('button',{name:'Add item'}));fireEvent.click(screen.getByRole('link',{name:/Spheres/}));expect(screen.getByRole('heading',{name:'Sphere of spheres'})).toBeVisible();fireEvent.click(screen.getByRole('link',{name:/Tree/}));expect(screen.getByRole('heading',{name:'Collapsible tree'})).toBeVisible();expect(screen.getAllByRole('combobox')).toHaveLength(2);});
+it('chart operations preserve existing data and append/remove/update correctly',()=>{const data=Object.freeze([Object.freeze({id:'test',name:'Original',value:42})]);expect(getAppendedData(data)).toHaveLength(2);expect(getTruncatedData(data)).toEqual([]);const updated=getUpdatedData(data);expect(updated[0].id).toBe('test');expect(updated[0].value).toBeGreaterThanOrEqual(20);expect(updated[0].value).toBeLessThanOrEqual(99);expect(data[0].value).toBe(42);});
+it('expands the tree and changes its orientation',()=>{render(<MemoryRouter initialEntries={['/tree']}><App/></MemoryRouter>);const root=document.querySelector('svg circle');fireEvent.click(root);expect(screen.getByText('A')).toBeInTheDocument();expect(screen.getByText('B')).toBeInTheDocument();const selects=screen.getAllByRole('combobox');fireEvent.change(selects[0],{target:{value:'vertical'}});expect(selects[0].value).toBe('vertical');fireEvent.change(selects[1],{target:{value:'step'}});expect(selects[1].value).toBe('step');});

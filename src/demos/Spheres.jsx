@@ -1,0 +1,5 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {Canvas} from '@react-vertex/core';
+import Scene from './spheres/Scene';
+class SceneBoundary extends React.Component {state={error:false};static getDerivedStateFromError(){return {error:true};}render(){return this.state.error?<p role="alert">This demo requires WebGL. Enable hardware acceleration and reload.</p>:this.props.children;}}
+export default function SphereDemo(){const host=useRef();const [width,setWidth]=useState(800);useEffect(()=>{const observer=new ResizeObserver(entries=>setWidth(Math.max(1,Math.floor(entries[0].contentRect.width))));observer.observe(host.current);return ()=>observer.disconnect();},[]);return <><h2>Sphere of spheres</h2><p>Drag to orbit around the textured spheres; scroll over the scene to zoom.</p><div className="webgl" ref={host}><SceneBoundary><Canvas width={width} height={400}><Scene/></Canvas></SceneBoundary></div><p className="explain">Original jn073 starter: React Vertex draws 50 textured spheres. A D3 timer rotates the group and moves the cyan point light.</p></>;}
